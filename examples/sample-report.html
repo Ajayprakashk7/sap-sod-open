@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP SoD Report — sap-sod-open</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:2rem auto;max-width:980px;padding:0 1rem;color:#1a1a2e;background:#fafafa}
+h1{font-size:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0;background:#fff}
+th,td{border:1px solid #ddd;padding:.45rem .6rem;text-align:left;font-size:.92rem}
+.verdict{padding:1rem;border-radius:8px;background:#fff3cd;border:1px solid #e6c87a;font-weight:600}
+.finding{background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
+.badge{color:#fff;padding:.1rem .5rem;border-radius:99px;font-size:.78rem;text-transform:uppercase}
+.sev-critical{background:#b00020;color:#fff}.sev-high{background:#e65100;color:#fff}
+.sev-medium{background:#f9a825;color:#222}.sev-low{background:#607d8b;color:#fff}
+td.sev-critical,td.sev-high,td.sev-medium,td.sev-low{background:transparent;font-weight:700}
+td.sev-critical{color:#b00020}td.sev-high{color:#e65100}td.sev-medium{color:#9c7200}td.sev-low{color:#607d8b}
+code{background:#f0f0f5;padding:.05rem .3rem;border-radius:4px;font-size:.85em;word-break:break-all}
+.note{color:#555;font-size:.9rem}
+</style></head><body>
+<h1>SAP SoD &amp; Critical-Access Report</h1>
+<p class="verdict">Verdict: FAIL — unmitigated critical conflicts/critical access</p>
+<p>As of 2026-12-30 · Ruleset sap-sod-open starter ruleset v1.0.0 (31 risks)<br>
+Users analysed: 8 · Users with findings: 5 · SoD: 4 · Critical access: 4<br>
+Unmitigated: 5 critical, 2 high, 0 medium, 0 low · Mitigated: 1 · Expired controls: 1</p>
+<p class="note">Starter ruleset — not SAP GRC-equivalent. Offline analysis from exports; no SAP system was connected. Findings require human review before access changes.</p>
+<h2>Risk heatmap by process (unmitigated)</h2>
+<table><tr><th>Process</th><th>Critical</th><th>High</th><th>Medium</th><th>Low</th><th>Total</th></tr><tr><td>BASIS</td><td>3</td><td>2</td><td>0</td><td>0</td><td><strong>5</strong></td></tr><tr><td>HR</td><td>1</td><td>0</td><td>0</td><td>0</td><td><strong>1</strong></td></tr><tr><td>P2P</td><td>1</td><td>0</td><td>0</td><td>0</td><td><strong>1</strong></td></tr><tr><td>FI</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr></table>
+<h2>Users with most findings</h2>
+<table><tr><th>User</th><th>Findings</th><th>Worst</th><th>Processes</th></tr><tr><td>USER-002</td><td>3</td><td class="sev-critical">critical</td><td>BASIS</td></tr><tr><td>USER-001</td><td>2</td><td class="sev-critical">critical</td><td>BASIS</td></tr><tr><td>USER-003</td><td>1</td><td class="sev-critical">critical</td><td>FI</td></tr><tr><td>USER-004</td><td>1</td><td class="sev-critical">critical</td><td>HR</td></tr><tr><td>USER-005</td><td>1</td><td class="sev-critical">critical</td><td>P2P</td></tr></table>
+<h2>Findings</h2>
+
+    <article class="finding">
+      <h3><span class="badge sev-critical">critical</span> CRIT-DORMANT-SAP-ALL — Dormant/never-used SAP_ALL user</h3>
+      <p><strong>User:</strong> USER-001 (dialog) · <strong>Residual:</strong> critical · <strong>Process:</strong> BASIS · <strong>Org scope:</strong> global</p>
+      <p>SAP_ALL user has not logged on for 1090 days (threshold 90). Forgotten all-powerful users are prime takeover targets.</p>
+      
+      
+      <ul><li>Critical access: last logon 2024-01-05 — <code>USER-001 → profile:SAP_ALL</code></li></ul>
+      <p><strong>Remediation:</strong> Lock and validity-end the user today; investigate ownership before any reactivation.</p>
+    </article>
+    <article class="finding">
+      <h3><span class="badge sev-critical">critical</span> CRIT-SAP-ALL — SAP_ALL profile (dialog user)</h3>
+      <p><strong>User:</strong> USER-001 (dialog) · <strong>Residual:</strong> critical · <strong>Process:</strong> BASIS · <strong>Org scope:</strong> global</p>
+      <p>SAP_ALL grants effectively every authorization, so this user holds every SoD conflict in the ruleset by construction (not enumerated individually). In production it belongs only to a locked emergency user with logged, approved use.</p>
+      
+      
+      <ul><li>Critical access: direct profile assignment (UST04) — <code>USER-001 → profile:SAP_ALL</code></li></ul>
+      <p><strong>Remediation:</strong> Remove SAP_ALL; replace with a scoped emergency (firefighter) role, lock the user, and log every session.</p>
+    </article>
+    <article class="finding">
+      <h3><span class="badge sev-critical">critical</span> SOD-IT-01 — User admin + role admin</h3>
+      <p><strong>User:</strong> USER-002 (dialog) · <strong>Residual:</strong> critical · <strong>Process:</strong> BASIS · <strong>Org scope:</strong> CLASS=*; ACT_GROUP=*</p>
+      <p>Can create a user and grant it any role — full self-service privilege escalation.</p>
+      <p><strong>Usage:</strong> ST03N: USER_ADMIN shows no executions in the usage export — dormant side, candidate for removal.</p>
+      
+      <ul><li>Administer users: transaction access (SU01/SU10) — <code>USER-002 → ROLE-001 → S_TCODE/TCD=SU01</code></li><li>Administer users: S_USER_GRP/ACTVT in [01, 02] — <code>USER-002 → ROLE-001 → S_USER_GRP/ACTVT=02</code></li><li>Administer users: S_USER_GRP/CLASS in [*] — <code>USER-002 → ROLE-001 → S_USER_GRP/CLASS=*</code></li><li>Administer roles/profiles: transaction access (PFCG) — <code>USER-002 → ROLE-002 → S_TCODE/TCD=PFCG</code></li><li>Administer roles/profiles: S_USER_AGR/ACTVT in [01, 02] — <code>USER-002 → ROLE-002 → S_USER_AGR/ACTVT=02</code></li><li>Administer roles/profiles: S_USER_AGR/ACT_GROUP in [*] — <code>USER-002 → ROLE-002 → S_USER_AGR/ACT_GROUP=*</code></li></ul>
+      <p><strong>Remediation:</strong> SU01 and PFCG must be different administrators; review both change documents.</p>
+    </article>
+    <article class="finding">
+      <h3><span class="badge sev-critical">critical</span> SOD-FI-01 — Journal post + journal approve</h3>
+      <p><strong>User:</strong> USER-003 (dialog) · <strong>Residual:</strong> mitigated · <strong>Process:</strong> FI · <strong>Org scope:</strong> BUKRS=1000 ∩ BUKRS=1000</p>
+      <p>Can post and release own journal entries, defeating four-eyes in the GL.</p>
+      <p><strong>Usage:</strong> ST03N: JOURNAL_APPROVE shows no executions in the usage export — dormant side, candidate for removal.</p>
+      <p><strong>Mitigating control (active):</strong> Monthly independent journal review by Financial Controller with sample re-performance — owner OWNER-XXX, review 2027-06-30</p>
+      <ul><li>Post journal entry: transaction access (FB50/FB01/F-02) — <code>USER-003 → ROLE-003 → S_TCODE/TCD=FB50</code></li><li>Post journal entry: F_BKPF_BUK/BUKRS in [*] — <code>USER-003 → ROLE-003 → F_BKPF_BUK/BUKRS=1000 (org level $BUKRS=1000 from AGR_1252)</code></li><li>Post journal entry: F_BKPF_BUK/ACTVT in [01] — <code>USER-003 → ROLE-003 → F_BKPF_BUK/ACTVT=01</code></li><li>Release parked journal documents: transaction access (FBV0/FBV2) — <code>USER-003 → ROLE-004 → S_TCODE/TCD=FBV0</code></li><li>Release parked journal documents: F_BKPF_BUK/BUKRS in [*] — <code>USER-003 → ROLE-003 → F_BKPF_BUK/BUKRS=1000 (org level $BUKRS=1000 from AGR_1252)</code></li><li>Release parked journal documents: F_BKPF_BUK/ACTVT in [43, 02] — <code>USER-003 → ROLE-004 → F_BKPF_BUK/ACTVT=43</code></li></ul>
+      <p><strong>Remediation:</strong> Parked-document release (FBV0) must exclude users who can post in the same company code.</p>
+    </article>
+    <article class="finding">
+      <h3><span class="badge sev-critical">critical</span> SOD-HR-01 — HR master (pay data) + payroll run</h3>
+      <p><strong>User:</strong> USER-004 (dialog) · <strong>Residual:</strong> critical · <strong>Process:</strong> HR · <strong>Org scope:</strong> INFTY=0008; ABKRS=01</p>
+      <p>Can change salary/bank infotypes and run payroll — ghost-employee / pay diversion path.</p>
+      <p><strong>Usage:</strong> ST03N: HR_MASTER shows no executions in the usage export — dormant side, candidate for removal.</p>
+      <p><strong>Mitigating control (expired):</strong> Payroll results reviewed by HR manager before bank file release — owner OWNER-XXX, review 2026-01-31</p>
+      <ul><li>Maintain HR master data: transaction access (PA30/PA40) — <code>USER-004 → ROLE-005 → S_TCODE/TCD=PA30</code></li><li>Maintain HR master data: P_ORGIN/INFTY in [0008, 0001, *] — <code>USER-004 → ROLE-005 → P_ORGIN/INFTY=0008</code></li><li>Maintain HR master data: P_ORGIN/AUTHC in [W, E, *] — <code>USER-004 → ROLE-005 → P_ORGIN/AUTHC=W</code></li><li>Run payroll: transaction access (PC00_M99_CALC/PC00_M10_CALC) — <code>USER-004 → ROLE-006 → S_TCODE/TCD=PC00_M99_CALC</code></li><li>Run payroll: P_PYEVRUN/ACTVT in [01] — <code>USER-004 → ROLE-006 → P_PYEVRUN/ACTVT=01</code></li><li>Run payroll: P_PYEVRUN/ABKRS in [*] — <code>USER-004 → ROLE-006 → P_PYEVRUN/ABKRS=01</code></li></ul>
+      <p><strong>Remediation:</strong> PA30 pay-relevant infotypes and payroll execution must be different people.</p>
+    </article>
+    <article class="finding">
+      <h3><span class="badge sev-critical">critical</span> SOD-P2P-01 — Vendor master + payment run</h3>
+      <p><strong>User:</strong> USER-005 (dialog) · <strong>Residual:</strong> critical · <strong>Process:</strong> P2P · <strong>Org scope:</strong> BUKRS=1000 ∩ BUKRS=1000</p>
+      <p>Can create/change a vendor (incl. bank details) and pay it — classic fictitious-vendor fraud path.</p>
+      <p><strong>Usage:</strong> ST03N: both functions actually used (VENDOR_MASTER 143 executions, PAYMENT_RUN 52) — active conflict, prioritise.</p>
+      
+      <ul><li>Maintain vendor master: transaction access (XK01/XK02/MK01/MK02/BP) — <code>USER-005 → ROLE-007 (composite) → ROLE-008 → S_TCODE/TCD=XK02</code></li><li>Maintain vendor master: F_LFA1_GEN/ACTVT in [01, 02] — <code>USER-005 → ROLE-007 (composite) → ROLE-008 → F_LFA1_GEN/ACTVT=02</code></li><li>Maintain vendor master: F_LFA1_BUK/BUKRS in [*] — <code>USER-005 → ROLE-007 (composite) → ROLE-008 → F_LFA1_BUK/BUKRS=1000 (org level $BUKRS=1000 from AGR_1252)</code></li><li>Maintain vendor master: F_LFA1_BUK/ACTVT in [01, 02] — <code>USER-005 → ROLE-007 (composite) → ROLE-008 → F_LFA1_BUK/ACTVT=02</code></li><li>Execute payment run: transaction access (F110) — <code>USER-005 → ROLE-007 (composite) → ROLE-009 → S_TCODE/TCD=F110</code></li><li>Execute payment run: F_REGU_BUK/BUKRS in [*] — <code>USER-005 → ROLE-007 (composite) → ROLE-009 → F_REGU_BUK/BUKRS=1000 (wildcard narrowed by org level $BUKRS=1000)</code></li><li>Execute payment run: F_REGU_BUK/ACTVT in [01, 02] — <code>USER-005 → ROLE-007 (composite) → ROLE-009 → F_REGU_BUK/ACTVT=01</code></li></ul>
+      <p><strong>Remediation:</strong> Split vendor-master maintenance from F110 execution; if unavoidable, restrict one function to a different company code and add independent payment-proposal review.</p>
+    </article>
+    <article class="finding">
+      <h3><span class="badge sev-high">high</span> CRIT-ROLE-ADMIN — Role administration (S_USER_AGR)</h3>
+      <p><strong>User:</strong> USER-002 (dialog) · <strong>Residual:</strong> high · <strong>Process:</strong> BASIS · <strong>Org scope:</strong> global</p>
+      <p>S_USER_AGR/ACTVT grants role administration (s_user_agr) outside a SoD pair — critical access in its own right.</p>
+      
+      
+      <ul><li>Critical access: S_USER_AGR/ACTVT — <code>USER-002 → ROLE-002 → S_USER_AGR/ACTVT=02</code></li></ul>
+      <p><strong>Remediation:</strong> Restrict PFCG to role builders who cannot assign users or import to PRD.</p>
+    </article>
+    <article class="finding">
+      <h3><span class="badge sev-high">high</span> CRIT-USER-ADMIN — User administration (S_USER_GRP/PRO/AUT)</h3>
+      <p><strong>User:</strong> USER-002 (dialog) · <strong>Residual:</strong> high · <strong>Process:</strong> BASIS · <strong>Org scope:</strong> global</p>
+      <p>S_USER_GRP/ACTVT grants user administration (s_user_grp/pro/aut) outside a SoD pair — critical access in its own right.</p>
+      
+      
+      <ul><li>Critical access: S_USER_GRP/ACTVT — <code>USER-002 → ROLE-001 → S_USER_GRP/ACTVT=02</code></li></ul>
+      <p><strong>Remediation:</strong> Restrict SU01 to user admins who cannot maintain roles (see SOD-IT-01).</p>
+    </article>
+<h2>Evidence sources</h2>
+<table><tr><th>Table</th><th>File</th><th>Rows</th><th>SHA-256</th></tr><tr><td>USR02</td><td>usr02.csv</td><td>8</td><td><code>da29808319214bd3…</code></td></tr><tr><td>AGR_USERS</td><td>agr_users.csv</td><td>11</td><td><code>859a483e65a90e67…</code></td></tr><tr><td>AGR_AGRS</td><td>agr_agrs.csv</td><td>2</td><td><code>80d584c0c0c21fac…</code></td></tr><tr><td>AGR_1251</td><td>agr_1251.csv</td><td>33</td><td><code>359e452a0cfc8cf0…</code></td></tr><tr><td>AGR_1252</td><td>agr_1252.csv</td><td>5</td><td><code>87e14d6098dce499…</code></td></tr><tr><td>AGR_DEFINE</td><td>agr_define.csv</td><td>11</td><td><code>10da318986b15d7e…</code></td></tr><tr><td>UST04</td><td>ust04.csv</td><td>1</td><td><code>d0412809237477eb…</code></td></tr><tr><td>UST12</td><td>ust12.csv</td><td>0</td><td><code>18612f6a2b96aaef…</code></td></tr><tr><td>ST03N</td><td>st03n.csv</td><td>6</td><td><code>39f64e3156dd9500…</code></td></tr></table>
+
+<p class="note">Generated by sap-sod-open v1.0.0.</p>
+</body></html>

@@ -1,0 +1,60 @@
+{
+  "name": "sap-sod-open",
+  "version": "1.0.0",
+  "description": "Offline SAP segregation-of-duties and critical-access analyzer. Authorization-value-level conflicts with org-level awareness from SE16N/SUIM exports \u2014 no GRC, no SAP connection.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ajay Prakash",
+  "homepage": "https://github.com/Ajayprakashk7/sap-sod-open",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ajayprakashk7/sap-sod-open.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ajayprakashk7/sap-sod-open/issues"
+  },
+  "keywords": [
+    "sap",
+    "basis",
+    "security",
+    "sod",
+    "segregation-of-duties",
+    "grc",
+    "audit",
+    "authorization",
+    "pfcg",
+    "offline"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "bin": {
+    "sap-sod-open": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "example": "npm run build && node dist/cli.js analyze examples/sample-exports --out examples --name sample-report --anonymise --as-of 2026-12-30 --fail-on never"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,473 @@
+{
+  "tool": "sap-sod-open",
+  "version": "1.0.0",
+  "asOf": "2026-12-30",
+  "sid": "",
+  "ruleset": {
+    "name": "sap-sod-open starter ruleset",
+    "version": "1.0.0",
+    "risks": 31,
+    "functions": 39
+  },
+  "sources": [
+    {
+      "table": "USR02",
+      "file": "usr02.csv",
+      "rows": 8,
+      "sha256": "da29808319214bd349d05a2be175461eef555faf8b88e735539f823ed47edc21"
+    },
+    {
+      "table": "AGR_USERS",
+      "file": "agr_users.csv",
+      "rows": 11,
+      "sha256": "859a483e65a90e67ed262e304efe32578cd413941bedbbfd4728ac6bfa7d1c08"
+    },
+    {
+      "table": "AGR_AGRS",
+      "file": "agr_agrs.csv",
+      "rows": 2,
+      "sha256": "80d584c0c0c21facb466b093a4005fb288e71849d50bf5e912e4a65ea25f8430"
+    },
+    {
+      "table": "AGR_1251",
+      "file": "agr_1251.csv",
+      "rows": 33,
+      "sha256": "359e452a0cfc8cf09a5cfbbf5e4464c577ea2871b53e1d3aa45403d45d397e58"
+    },
+    {
+      "table": "AGR_1252",
+      "file": "agr_1252.csv",
+      "rows": 5,
+      "sha256": "87e14d6098dce4992a00b08cc3edd5abc2e8df0dd3a5ff99a7d19551526156b9"
+    },
+    {
+      "table": "AGR_DEFINE",
+      "file": "agr_define.csv",
+      "rows": 11,
+      "sha256": "10da318986b15d7e27c913e207686e3a1c6f5fcdda19da9eab3b93c40d168498"
+    },
+    {
+      "table": "UST04",
+      "file": "ust04.csv",
+      "rows": 1,
+      "sha256": "d0412809237477ebf3c18740ca9f62112d1de8b1a484fe511f7e7967ca0dd484"
+    },
+    {
+      "table": "UST12",
+      "file": "ust12.csv",
+      "rows": 0,
+      "sha256": "18612f6a2b96aaef58b2f0505696db2fe42d99d34028d2b63c942a3c678ae803"
+    },
+    {
+      "table": "ST03N",
+      "file": "st03n.csv",
+      "rows": 6,
+      "sha256": "39f64e3156dd95000fda36883b34ce9fa8693b61c9b585ec4f205f9f61155402"
+    }
+  ],
+  "warnings": [],
+  "summary": {
+    "usersAnalysed": 8,
+    "usersWithFindings": 5,
+    "sodFindings": 4,
+    "criticalFindings": 4,
+    "unmitigated": {
+      "critical": 5,
+      "high": 2,
+      "medium": 0,
+      "low": 0
+    },
+    "mitigated": 1,
+    "expiredControls": 1,
+    "verdict": "FAIL — unmitigated critical conflicts/critical access"
+  },
+  "heatmap": [
+    {
+      "process": "BASIS",
+      "critical": 3,
+      "high": 2,
+      "medium": 0,
+      "low": 0,
+      "total": 5
+    },
+    {
+      "process": "HR",
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "total": 1
+    },
+    {
+      "process": "P2P",
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "total": 1
+    },
+    {
+      "process": "FI",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "total": 0
+    }
+  ],
+  "userRanking": [
+    {
+      "user": "USER-002",
+      "findings": 3,
+      "worst": "critical",
+      "processes": [
+        "BASIS"
+      ]
+    },
+    {
+      "user": "USER-001",
+      "findings": 2,
+      "worst": "critical",
+      "processes": [
+        "BASIS"
+      ]
+    },
+    {
+      "user": "USER-003",
+      "findings": 1,
+      "worst": "critical",
+      "processes": [
+        "FI"
+      ]
+    },
+    {
+      "user": "USER-004",
+      "findings": 1,
+      "worst": "critical",
+      "processes": [
+        "HR"
+      ]
+    },
+    {
+      "user": "USER-005",
+      "findings": 1,
+      "worst": "critical",
+      "processes": [
+        "P2P"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "CRIT-DORMANT-SAP-ALL",
+      "kind": "critical",
+      "name": "Dormant/never-used SAP_ALL user",
+      "process": "BASIS",
+      "severity": "critical",
+      "user": "USER-001",
+      "userType": "dialog",
+      "description": "SAP_ALL user has not logged on for 1090 days (threshold 90). Forgotten all-powerful users are prime takeover targets.",
+      "orgScope": "global",
+      "evidence": [
+        {
+          "functionId": "CRITICAL",
+          "functionName": "Critical access",
+          "detail": "last logon 2024-01-05",
+          "chain": "USER-001 → profile:SAP_ALL"
+        }
+      ],
+      "remediation": "Lock and validity-end the user today; investigate ownership before any reactivation.",
+      "residualSeverity": "critical"
+    },
+    {
+      "id": "CRIT-SAP-ALL",
+      "kind": "critical",
+      "name": "SAP_ALL profile (dialog user)",
+      "process": "BASIS",
+      "severity": "critical",
+      "user": "USER-001",
+      "userType": "dialog",
+      "description": "SAP_ALL grants effectively every authorization, so this user holds every SoD conflict in the ruleset by construction (not enumerated individually). In production it belongs only to a locked emergency user with logged, approved use.",
+      "orgScope": "global",
+      "evidence": [
+        {
+          "functionId": "CRITICAL",
+          "functionName": "Critical access",
+          "detail": "direct profile assignment (UST04)",
+          "chain": "USER-001 → profile:SAP_ALL"
+        }
+      ],
+      "remediation": "Remove SAP_ALL; replace with a scoped emergency (firefighter) role, lock the user, and log every session.",
+      "residualSeverity": "critical"
+    },
+    {
+      "id": "SOD-IT-01",
+      "kind": "sod",
+      "name": "User admin + role admin",
+      "process": "BASIS",
+      "severity": "critical",
+      "user": "USER-002",
+      "userType": "dialog",
+      "description": "Can create a user and grant it any role — full self-service privilege escalation.",
+      "orgScope": "CLASS=*; ACT_GROUP=*",
+      "evidence": [
+        {
+          "functionId": "USER_ADMIN",
+          "functionName": "Administer users",
+          "detail": "transaction access (SU01/SU10)",
+          "chain": "USER-002 → ROLE-001 → S_TCODE/TCD=SU01"
+        },
+        {
+          "functionId": "USER_ADMIN",
+          "functionName": "Administer users",
+          "detail": "S_USER_GRP/ACTVT in [01, 02]",
+          "chain": "USER-002 → ROLE-001 → S_USER_GRP/ACTVT=02"
+        },
+        {
+          "functionId": "USER_ADMIN",
+          "functionName": "Administer users",
+          "detail": "S_USER_GRP/CLASS in [*]",
+          "chain": "USER-002 → ROLE-001 → S_USER_GRP/CLASS=*"
+        },
+        {
+          "functionId": "ROLE_ADMIN",
+          "functionName": "Administer roles/profiles",
+          "detail": "transaction access (PFCG)",
+          "chain": "USER-002 → ROLE-002 → S_TCODE/TCD=PFCG"
+        },
+        {
+          "functionId": "ROLE_ADMIN",
+          "functionName": "Administer roles/profiles",
+          "detail": "S_USER_AGR/ACTVT in [01, 02]",
+          "chain": "USER-002 → ROLE-002 → S_USER_AGR/ACTVT=02"
+        },
+        {
+          "functionId": "ROLE_ADMIN",
+          "functionName": "Administer roles/profiles",
+          "detail": "S_USER_AGR/ACT_GROUP in [*]",
+          "chain": "USER-002 → ROLE-002 → S_USER_AGR/ACT_GROUP=*"
+        }
+      ],
+      "remediation": "SU01 and PFCG must be different administrators; review both change documents.",
+      "usageNote": "ST03N: USER_ADMIN shows no executions in the usage export — dormant side, candidate for removal.",
+      "residualSeverity": "critical"
+    },
+    {
+      "id": "SOD-FI-01",
+      "kind": "sod",
+      "name": "Journal post + journal approve",
+      "process": "FI",
+      "severity": "critical",
+      "user": "USER-003",
+      "userType": "dialog",
+      "description": "Can post and release own journal entries, defeating four-eyes in the GL.",
+      "orgScope": "BUKRS=1000 ∩ BUKRS=1000",
+      "evidence": [
+        {
+          "functionId": "JOURNAL_POST",
+          "functionName": "Post journal entry",
+          "detail": "transaction access (FB50/FB01/F-02)",
+          "chain": "USER-003 → ROLE-003 → S_TCODE/TCD=FB50"
+        },
+        {
+          "functionId": "JOURNAL_POST",
+          "functionName": "Post journal entry",
+          "detail": "F_BKPF_BUK/BUKRS in [*]",
+          "chain": "USER-003 → ROLE-003 → F_BKPF_BUK/BUKRS=1000 (org level $BUKRS=1000 from AGR_1252)"
+        },
+        {
+          "functionId": "JOURNAL_POST",
+          "functionName": "Post journal entry",
+          "detail": "F_BKPF_BUK/ACTVT in [01]",
+          "chain": "USER-003 → ROLE-003 → F_BKPF_BUK/ACTVT=01"
+        },
+        {
+          "functionId": "JOURNAL_APPROVE",
+          "functionName": "Release parked journal documents",
+          "detail": "transaction access (FBV0/FBV2)",
+          "chain": "USER-003 → ROLE-004 → S_TCODE/TCD=FBV0"
+        },
+        {
+          "functionId": "JOURNAL_APPROVE",
+          "functionName": "Release parked journal documents",
+          "detail": "F_BKPF_BUK/BUKRS in [*]",
+          "chain": "USER-003 → ROLE-003 → F_BKPF_BUK/BUKRS=1000 (org level $BUKRS=1000 from AGR_1252)"
+        },
+        {
+          "functionId": "JOURNAL_APPROVE",
+          "functionName": "Release parked journal documents",
+          "detail": "F_BKPF_BUK/ACTVT in [43, 02]",
+          "chain": "USER-003 → ROLE-004 → F_BKPF_BUK/ACTVT=43"
+        }
+      ],
+      "remediation": "Parked-document release (FBV0) must exclude users who can post in the same company code.",
+      "usageNote": "ST03N: JOURNAL_APPROVE shows no executions in the usage export — dormant side, candidate for removal.",
+      "residualSeverity": "mitigated",
+      "mitigation": {
+        "control": "Monthly independent journal review by Financial Controller with sample re-performance",
+        "owner": "OWNER-XXX",
+        "reviewDate": "2027-06-30",
+        "status": "active"
+      }
+    },
+    {
+      "id": "SOD-HR-01",
+      "kind": "sod",
+      "name": "HR master (pay data) + payroll run",
+      "process": "HR",
+      "severity": "critical",
+      "user": "USER-004",
+      "userType": "dialog",
+      "description": "Can change salary/bank infotypes and run payroll — ghost-employee / pay diversion path.",
+      "orgScope": "INFTY=0008; ABKRS=01",
+      "evidence": [
+        {
+          "functionId": "HR_MASTER",
+          "functionName": "Maintain HR master data",
+          "detail": "transaction access (PA30/PA40)",
+          "chain": "USER-004 → ROLE-005 → S_TCODE/TCD=PA30"
+        },
+        {
+          "functionId": "HR_MASTER",
+          "functionName": "Maintain HR master data",
+          "detail": "P_ORGIN/INFTY in [0008, 0001, *]",
+          "chain": "USER-004 → ROLE-005 → P_ORGIN/INFTY=0008"
+        },
+        {
+          "functionId": "HR_MASTER",
+          "functionName": "Maintain HR master data",
+          "detail": "P_ORGIN/AUTHC in [W, E, *]",
+          "chain": "USER-004 → ROLE-005 → P_ORGIN/AUTHC=W"
+        },
+        {
+          "functionId": "PAYROLL_RUN",
+          "functionName": "Run payroll",
+          "detail": "transaction access (PC00_M99_CALC/PC00_M10_CALC)",
+          "chain": "USER-004 → ROLE-006 → S_TCODE/TCD=PC00_M99_CALC"
+        },
+        {
+          "functionId": "PAYROLL_RUN",
+          "functionName": "Run payroll",
+          "detail": "P_PYEVRUN/ACTVT in [01]",
+          "chain": "USER-004 → ROLE-006 → P_PYEVRUN/ACTVT=01"
+        },
+        {
+          "functionId": "PAYROLL_RUN",
+          "functionName": "Run payroll",
+          "detail": "P_PYEVRUN/ABKRS in [*]",
+          "chain": "USER-004 → ROLE-006 → P_PYEVRUN/ABKRS=01"
+        }
+      ],
+      "remediation": "PA30 pay-relevant infotypes and payroll execution must be different people.",
+      "usageNote": "ST03N: HR_MASTER shows no executions in the usage export — dormant side, candidate for removal.",
+      "residualSeverity": "critical",
+      "mitigation": {
+        "control": "Payroll results reviewed by HR manager before bank file release",
+        "owner": "OWNER-XXX",
+        "reviewDate": "2026-01-31",
+        "status": "expired"
+      }
+    },
+    {
+      "id": "SOD-P2P-01",
+      "kind": "sod",
+      "name": "Vendor master + payment run",
+      "process": "P2P",
+      "severity": "critical",
+      "user": "USER-005",
+      "userType": "dialog",
+      "description": "Can create/change a vendor (incl. bank details) and pay it — classic fictitious-vendor fraud path.",
+      "orgScope": "BUKRS=1000 ∩ BUKRS=1000",
+      "evidence": [
+        {
+          "functionId": "VENDOR_MASTER",
+          "functionName": "Maintain vendor master",
+          "detail": "transaction access (XK01/XK02/MK01/MK02/BP)",
+          "chain": "USER-005 → ROLE-007 (composite) → ROLE-008 → S_TCODE/TCD=XK02"
+        },
+        {
+          "functionId": "VENDOR_MASTER",
+          "functionName": "Maintain vendor master",
+          "detail": "F_LFA1_GEN/ACTVT in [01, 02]",
+          "chain": "USER-005 → ROLE-007 (composite) → ROLE-008 → F_LFA1_GEN/ACTVT=02"
+        },
+        {
+          "functionId": "VENDOR_MASTER",
+          "functionName": "Maintain vendor master",
+          "detail": "F_LFA1_BUK/BUKRS in [*]",
+          "chain": "USER-005 → ROLE-007 (composite) → ROLE-008 → F_LFA1_BUK/BUKRS=1000 (org level $BUKRS=1000 from AGR_1252)"
+        },
+        {
+          "functionId": "VENDOR_MASTER",
+          "functionName": "Maintain vendor master",
+          "detail": "F_LFA1_BUK/ACTVT in [01, 02]",
+          "chain": "USER-005 → ROLE-007 (composite) → ROLE-008 → F_LFA1_BUK/ACTVT=02"
+        },
+        {
+          "functionId": "PAYMENT_RUN",
+          "functionName": "Execute payment run",
+          "detail": "transaction access (F110)",
+          "chain": "USER-005 → ROLE-007 (composite) → ROLE-009 → S_TCODE/TCD=F110"
+        },
+        {
+          "functionId": "PAYMENT_RUN",
+          "functionName": "Execute payment run",
+          "detail": "F_REGU_BUK/BUKRS in [*]",
+          "chain": "USER-005 → ROLE-007 (composite) → ROLE-009 → F_REGU_BUK/BUKRS=1000 (wildcard narrowed by org level $BUKRS=1000)"
+        },
+        {
+          "functionId": "PAYMENT_RUN",
+          "functionName": "Execute payment run",
+          "detail": "F_REGU_BUK/ACTVT in [01, 02]",
+          "chain": "USER-005 → ROLE-007 (composite) → ROLE-009 → F_REGU_BUK/ACTVT=01"
+        }
+      ],
+      "remediation": "Split vendor-master maintenance from F110 execution; if unavoidable, restrict one function to a different company code and add independent payment-proposal review.",
+      "usageNote": "ST03N: both functions actually used (VENDOR_MASTER 143 executions, PAYMENT_RUN 52) — active conflict, prioritise.",
+      "residualSeverity": "critical"
+    },
+    {
+      "id": "CRIT-ROLE-ADMIN",
+      "kind": "critical",
+      "name": "Role administration (S_USER_AGR)",
+      "process": "BASIS",
+      "severity": "high",
+      "user": "USER-002",
+      "userType": "dialog",
+      "description": "S_USER_AGR/ACTVT grants role administration (s_user_agr) outside a SoD pair — critical access in its own right.",
+      "orgScope": "global",
+      "evidence": [
+        {
+          "functionId": "CRITICAL",
+          "functionName": "Critical access",
+          "detail": "S_USER_AGR/ACTVT",
+          "chain": "USER-002 → ROLE-002 → S_USER_AGR/ACTVT=02"
+        }
+      ],
+      "remediation": "Restrict PFCG to role builders who cannot assign users or import to PRD.",
+      "residualSeverity": "high"
+    },
+    {
+      "id": "CRIT-USER-ADMIN",
+      "kind": "critical",
+      "name": "User administration (S_USER_GRP/PRO/AUT)",
+      "process": "BASIS",
+      "severity": "high",
+      "user": "USER-002",
+      "userType": "dialog",
+      "description": "S_USER_GRP/ACTVT grants user administration (s_user_grp/pro/aut) outside a SoD pair — critical access in its own right.",
+      "orgScope": "global",
+      "evidence": [
+        {
+          "functionId": "CRITICAL",
+          "functionName": "Critical access",
+          "detail": "S_USER_GRP/ACTVT",
+          "chain": "USER-002 → ROLE-001 → S_USER_GRP/ACTVT=02"
+        }
+      ],
+      "remediation": "Restrict SU01 to user admins who cannot maintain roles (see SOD-IT-01).",
+      "residualSeverity": "high"
+    }
+  ],
+  "exitCode": 0
+}

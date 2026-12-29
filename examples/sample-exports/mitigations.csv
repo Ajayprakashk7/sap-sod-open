@@ -1,0 +1,3 @@
+RISK_ID,USER,CONTROL,OWNER,REVIEW_DATE
+SOD-FI-01,FI_LEAD,Monthly independent journal review by Financial Controller with sample re-performance,FIN_CONTROLLER,2027-06-30
+SOD-HR-01,HR_ADMIN,Payroll results reviewed by HR manager before bank file release,HR_MANAGER,2026-01-31

@@ -1,0 +1,12 @@
+AGR_NAME,TEXT
+Z_AP_COMPOSITE,AP clerk composite (fictional)
+Z_VENDOR_MAINT_1000,Vendor master company 1000
+Z_VENDOR_MAINT_2000,Vendor master company 2000
+Z_PAYMENT_RUN_1000,Payment run company 1000
+Z_FI_POST_1000,Journal posting company 1000
+Z_FI_APPROVE_1000,Journal release company 1000
+Z_HR_MASTER,HR master data
+Z_PAYROLL_RUN,Payroll run
+Z_USER_ADMIN,User administration
+Z_ROLE_ADMIN,Role administration
+Z_TCODE_ONLY,Transactions without authorization values (demo)
