@@ -1,6 +1,8 @@
 # sap-sod-open
 
-![sap-sod-open](assets/readme-banner.png)
+![Actual report preview from the documented fictional example](assets/readme-banner.png)
+
+*Rendered from the included fictional sample report, not a live customer landscape or operational approval.*
 
 **Offline SAP segregation-of-duties (SoD) and critical-access analyzer — authorization-value-level conflicts, not T-code theatre.**
 
