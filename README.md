@@ -1,5 +1,7 @@
 # sap-sod-open
 
+![sap-sod-open](assets/readme-banner.png)
+
 **Offline SAP segregation-of-duties (SoD) and critical-access analyzer — authorization-value-level conflicts, not T-code theatre.**
 
 SAP GRC does this well and costs accordingly. Small SAP teams, shared-service
