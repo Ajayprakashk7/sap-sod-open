@@ -39,3 +39,5 @@
     });
   }));
 })();
+
+(() => {const stats={BASIS:['3 critical, 2 high.','Five unmitigated findings in the supplied fixture. Review evidence chains and mitigation records before relying on an audit result.'],HR:['1 critical, 0 high.','One unmitigated HR finding in the fictional report. Review the actual authorization-value and scope evidence.'],P2P:['1 critical, 0 high.','One unmitigated P2P finding in the fictional report. Review organizational overlap before treating it as a conflict.'],FI:['0 critical, 0 high.','The fictional matrix has zero unmitigated FI findings; it still reports a mitigated finding. This is not proof of universal access safety.']};const buttons=[...document.querySelectorAll('[data-process]')];buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const p=b.dataset.process;document.querySelector('#process-label').textContent=p+' / UNMITIGATED';document.querySelector('#process-title').textContent=stats[p][0];document.querySelector('#process-detail').textContent=stats[p][1];}));})();
