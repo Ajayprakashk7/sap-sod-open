@@ -1,8 +1,9 @@
 # sap-sod-open
 
-![Actual report preview from the documented fictional example](assets/readme-banner.png)
+![sap-sod-open](assets/readme-banner.png)
 
-*Rendered from the included fictional sample report, not a live customer landscape or operational approval.*
+[![CI](https://github.com/Ajayprakashk7/sap-sod-open/actions/workflows/ci.yml/badge.svg)](https://github.com/Ajayprakashk7/sap-sod-open/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Offline SAP segregation-of-duties (SoD) and critical-access analyzer — authorization-value-level conflicts, not T-code theatre.**
 
@@ -33,10 +34,12 @@ connects to SAP and never changes access.
 > ruleset JSON with your own risks. Findings are access-risk evidence, not
 > proof of misuse.
 
-## Quick start
+## Quick start (<60 seconds)
+
+Not yet published to npm — clone and run (Node ≥ 20, zero runtime dependencies; `sap-sod-open` in Options below = `node dist/cli.js` from a clone):
 
 ```bash
-git clone https://github.com/Ajayprakashk7/sap-sod-open
+git clone https://github.com/Ajayprakashk7/sap-sod-open.git
 cd sap-sod-open
 npm install && npm run build
 
@@ -151,7 +154,10 @@ SAP SE.
 
 New risks are the most valuable contribution: a function (transactions +
 authorization conditions) + risk + fraud path. See
-[CONTRIBUTING.md](CONTRIBUTING.md). Tests: `npm test` (every starter risk is
+[CONTRIBUTING.md](CONTRIBUTING.md), or start with a
+[good first issue](https://github.com/Ajayprakashk7/sap-sod-open/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Tests: `npm test` (every starter risk is
 verified to fire with both functions and not fire with one).
 
-MIT © Ajay Prakash
+## License
+
+[MIT](LICENSE) © Ajay Prakash
